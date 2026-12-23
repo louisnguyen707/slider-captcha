@@ -1,7 +1,9 @@
 import { CaptchaWidget } from "/captcha-widget.js";
 
 const $ = (id) => document.getElementById(id);
-const deviceId = localStorage.getItem("cw-device") ?? crypto.randomUUID().replaceAll("-", "");
+// crypto.randomUUID needs a secure context (HTTPS or localhost); getRandomValues also works over plain HTTP on a LAN IP.
+const newDeviceId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+const deviceId = localStorage.getItem("cw-device") ?? newDeviceId();
 localStorage.setItem("cw-device", deviceId);
 
 const MSG = {
